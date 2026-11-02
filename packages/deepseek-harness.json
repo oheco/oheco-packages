@@ -57,10 +57,10 @@
       },
       "projects": {
         "app": {
-          "description": "DSH 鸿蒙 App 连接管理工程（本地连接与 broker 远程连接）",
-          "url": "https://github.com/oheco/deepseek-harness/releases/download/app-v0.2.1-rc.2-ohos.1/deepseek-harness-app-0.2.1-rc.2-ohos.1.zip",
-          "sha256": "cd37af82efe5ec66958e4fe2810a2b2bbc739959f5f70536a2225409f6b48475",
-          "size": 91562958,
+          "description": "App 0.2.1-rc.2-ohos.3 源码工程，管理本地与远程 DSH 连接，支持多窗口、网络路径选择、原版服务文件预览和系统下载保存。",
+          "url": "https://github.com/oheco/deepseek-harness/releases/download/app-v0.2.1-rc.2-ohos.3/deepseek-harness-app-0.2.1-rc.2-ohos.3.zip",
+          "sha256": "715e96d5eab74414d5a36cb9a3c69bf204de769752da16ab878e5846899834ab",
+          "size": 91616637,
           "format": "zip",
           "strip_components": 1
         }
