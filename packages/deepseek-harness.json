@@ -14,9 +14,58 @@
   ],
   "license": "MIT",
   "latest": {
-    "ohos-arm64": "0.2.1-rc.2-ohos.1"
+    "ohos-arm64": "0.2.2-rc.3-ohos.1"
   },
   "versions": [
+    {
+      "version": "0.2.2-rc.3-ohos.1",
+      "upstream_version": "0.2.2-rc.3",
+      "npm_artifacts": {
+        "url": "https://github.com/oheco/deepseek-harness/releases/download/v0.2.2-rc.3-ohos.1/deepseek-harness-0.2.2-rc.3-ohos.1.tgz",
+        "sha256": "145da3dcf183df701c298058d264fbb504604ed388508c0097762a421cf2bd9b",
+        "size": 128507921,
+        "filename": "deepseek-harness-0.2.2-rc.3-ohos.1.tgz",
+        "package_json": {
+          "name": "@deepseek-ai/dsh",
+          "version": "0.2.2-rc.3-ohos.1",
+          "description": "DeepSeek Harness CLI and Web profiles for HarmonyOS PC ARM64",
+          "type": "module",
+          "bin": {
+            "dsh": "bin/dsh"
+          },
+          "license": "MIT",
+          "repository": {
+            "type": "git",
+            "url": "https://github.com/oheco/deepseek-harness"
+          },
+          "os": [
+            "openharmony"
+          ],
+          "cpu": [
+            "arm64"
+          ],
+          "engines": {
+            "node": ">=24.9.0"
+          },
+          "dependencies": {
+            "node-pty": "1.2.0-beta.15-ohos.1",
+            "koffi": "3.1.1-ohos.1",
+            "sharp": "0.35.5-ohos.2",
+            "@vscode/ripgrep": "1.18.0-ohos.2"
+          }
+        }
+      },
+      "projects": {
+        "app": {
+          "description": "App 0.2.1-rc.2-ohos.3 源码工程，管理本地与远程 DSH 连接，支持多窗口、网络路径选择、原版服务文件预览和系统下载保存。",
+          "url": "https://github.com/oheco/deepseek-harness/releases/download/app-v0.2.1-rc.2-ohos.3/deepseek-harness-app-0.2.1-rc.2-ohos.3.zip",
+          "sha256": "715e96d5eab74414d5a36cb9a3c69bf204de769752da16ab878e5846899834ab",
+          "size": 91616637,
+          "format": "zip",
+          "strip_components": 1
+        }
+      }
+    },
     {
       "version": "0.2.1-rc.2-ohos.1",
       "upstream_version": "0.2.1-rc.2",
