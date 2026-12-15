@@ -11,11 +11,36 @@
     }
   ],
   "license": "MIT (with bundled third-party licenses)",
-  "notes": "运行纯 JavaScript 无需 Python 或 SDK，安装全局命令时检查所选 npm prefix 的 bin 是否在 PATH。原生扩展编译需另装 Python 3、SDK Clang/Clang++、GNU Make 和 binary-sign-tool，并使用应用私有可写 TMPDIR。随包 npm/node-gyp 负责扩展编译和签名，单独升级 npm 可能覆盖这些功能；通用 Linux ARM64 预编译扩展不兼容。",
+  "notes": "纯 JavaScript 无需 Python 或 SDK。不同版本的 npm 全局目录独立，可用 --no-switch 并装，切换前用 npm prefix -g 核对路径。编译原生扩展需要 Python 3、SDK Clang/LLVM、binary-sign-tool 和应用私有可写 TMPDIR；24.24.0 默认用 Ninja，24.21.0 需要 GNU Make。单独升级 npm 可能覆盖随包 node-gyp 的编译和签名适配；Linux ARM64 预编译扩展不兼容。",
   "latest": {
-    "ohos-arm64": "24.21.0-ohos.1"
+    "ohos-arm64": "24.24.0-ohos.1"
   },
   "versions": [
+    {
+      "version": "24.24.0-ohos.1",
+      "upstream_version": "24.24.0",
+      "artifacts": {
+        "ohos-arm64": {
+          "url": "https://github.com/oheco/node/releases/download/v24.24.0-ohos.1/node-v24.24.0-ohos.1-arm64.tar.gz",
+          "sha256": "529e8989e58f132327b04aa38702dad935fd8ad839e917e19c9fc3cb0fd35a1b",
+          "size": 56735955,
+          "format": "tar.gz",
+          "strip_components": 1,
+          "binaries": {
+            "node": "bin/node",
+            "npm": "bin/npm",
+            "npx": "bin/npx",
+            "corepack": "bin/corepack"
+          },
+          "launchers": [
+            "node",
+            "npm",
+            "npx",
+            "corepack"
+          ]
+        }
+      }
+    },
     {
       "version": "24.21.0-ohos.1",
       "upstream_version": "24.21.0",

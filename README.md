@@ -346,8 +346,9 @@ python -m pip --version
 
 ## Node.js 原生运行时
 
-`nodejs` 收录 [Node.js 24.21.0 的鸿蒙 ARM64 社区适配版](https://github.com/oheco/node/releases/tag/v24.21.0-ohos.1)，
-包版本为 `24.21.0-ohos.1`，包含 npm/npx 11.19.0、Corepack 0.36.0、开发头文件及扩展签名入口。
+`nodejs` 默认安装 [Node.js 24.24.0 LTS 的鸿蒙 ARM64 社区适配版](https://github.com/oheco/node/releases/tag/v24.24.0-ohos.1)，
+包版本为 `24.24.0-ohos.1`，包含 npm/npx 11.21.3、Corepack 0.37.0、开发头文件及扩展签名入口。
+保留 [24.21.0-ohos.1](https://github.com/oheco/node/releases/tag/v24.21.0-ohos.1) 供并装和回切。
 
 ```sh
 oo update
@@ -357,20 +358,28 @@ npm --version
 node -p "process.platform + '/' + process.arch"
 ```
 
-平台标识为 `openharmony/arm64`。采用 v2 包规范，提供 `node@24.21.0-ohos.1`、
-`npm@24.21.0-ohos.1`、`npx@24.21.0-ohos.1` 和 `corepack@24.21.0-ohos.1` 等版本入口。
-运行包已签名，解压时移除一层根目录，支持含空格的安装路径。
+已使用旧版的用户可先并装，不改变当前启用版本：
+
+```sh
+oo update
+oo install nodejs@24.24.0-ohos.1 --no-switch
+node@24.24.0-ohos.1 --version
+npm@24.24.0-ohos.1 prefix -g
+```
+
+确认后执行 `oo switch nodejs 24.24.0-ohos.1`，保留旧版即可用 `oo switch nodejs 24.21.0-ohos.1` 切回。
+`node`、`npm`、`npx` 和 `corepack` 均提供带版本号的入口。各版 npm 的默认全局目录独立，切换不会迁移已有应用。
+平台标识为 `openharmony/arm64`，运行包已签名，支持含空格的安装路径。
 
 保留 JIT、WebAssembly、完整 ICU、Inspector、SQLite 和 OpenSSL。纯 JavaScript 使用
-无需 Python 或 SDK；原生扩展需另装 Python 3、OHOS SDK Clang、GNU Make 和
-`binary-sign-tool`（来自 `command-line-tools` 包），并使用应用私有的可写 `TMPDIR`。只有随包 node-gyp 包含适配，独立
-升级 npm 可能覆盖补丁。通用 Linux ARM64 预编译扩展不兼容，其他系统、架构和手机沙箱
-尚未验证。
+无需 Python 或 SDK；原生扩展需另装 Python 3、OHOS SDK Clang/LLVM 和 `binary-sign-tool`，
+并使用应用私有的可写 `TMPDIR`。24.24.0 默认使用 Ninja，24.21.0 需要 GNU Make。
+单独升级 npm 可能覆盖随包 node-gyp 的适配。通用 Linux ARM64 预编译扩展不兼容，手机沙箱尚未验证。
 
-已通过 20 项原生集成检查、5 个上游 V8 回归文件和 57 个上游 Node 回归文件，并验证
-npm 下载、npx、隔离全局安装/卸载、离线签名 N-API 扩展及运行包迁移。
-完整对应源码随 Release 提供，详见[构建与使用说明](https://github.com/oheco/node/blob/v24.21.0-ohos.1/tools/ohos/README.md)
-及[验证记录](https://github.com/oheco/node/blob/v24.21.0-ohos.1/tools/ohos/VALIDATION.md)。
+24.24.0 已在鸿蒙 PC ARM64 上通过 5,706 项上游默认测试、207 项原生扩展等测试、260 项 C++ 测试、
+7 项 V8 回归和 12 项原生检查。已验证真实 npm 下载、隔离全局安装和卸载、离线编译签名与共享库迁移。
+完整对应源码随 Release 提供，详见[构建与使用说明](https://github.com/oheco/node/blob/v24.24.0-ohos.1/tools/ohos/README.md)
+及[验证记录](https://github.com/oheco/node/blob/v24.24.0-ohos.1/tools/ohos/VALIDATION.md)。
 
 ## .NET 10 LTS Runtime、ASP.NET Core 和 SDK
 
