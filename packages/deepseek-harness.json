@@ -14,9 +14,58 @@
   ],
   "license": "MIT",
   "latest": {
-    "ohos-arm64": "0.2.2-rc.3-ohos.1"
+    "ohos-arm64": "0.3.0-rc.2-ohos.1"
   },
   "versions": [
+    {
+      "version": "0.3.0-rc.2-ohos.1",
+      "upstream_version": "0.3.0-rc.2",
+      "npm_artifacts": {
+        "url": "https://github.com/oheco/deepseek-harness/releases/download/v0.3.0-rc.2-ohos.1/deepseek-harness-0.3.0-rc.2-ohos.1.tgz",
+        "sha256": "64de6e6079942730ba197081741d26547125f51a5f3f6e208e3741f839f5794a",
+        "size": 151784045,
+        "filename": "deepseek-harness-0.3.0-rc.2-ohos.1.tgz",
+        "package_json": {
+          "name": "@deepseek-ai/dsh",
+          "version": "0.3.0-rc.2-ohos.1",
+          "description": "DeepSeek Harness CLI and Web profiles for HarmonyOS PC ARM64",
+          "type": "module",
+          "bin": {
+            "dsh": "bin/dsh"
+          },
+          "license": "MIT",
+          "repository": {
+            "type": "git",
+            "url": "https://github.com/oheco/deepseek-harness"
+          },
+          "os": [
+            "openharmony"
+          ],
+          "cpu": [
+            "arm64"
+          ],
+          "engines": {
+            "node": "^24.24.0"
+          },
+          "dependencies": {
+            "koffi": "3.1.1-ohos.1",
+            "node-pty": "1.2.0-beta.15-ohos.1",
+            "sharp": "0.35.5-ohos.2",
+            "@vscode/ripgrep": "1.18.0-ohos.2"
+          }
+        }
+      },
+      "projects": {
+        "app": {
+          "description": "App 0.3.0-rc.2-ohos.1 源码工程，管理本地与远程 DSH 连接，支持多窗口、页面选区复制和文档预览。可信本地连接可在文件管理器显示目录。",
+          "url": "https://github.com/oheco/deepseek-harness/releases/download/app-v0.3.0-rc.2-ohos.1/deepseek-harness-app-0.3.0-rc.2-ohos.1.zip",
+          "sha256": "a586c95db44e1d8d5587ecae7a1855033becc681544037f0c57dc8acd143ee35",
+          "size": 91544757,
+          "format": "zip",
+          "strip_components": 1
+        }
+      }
+    },
     {
       "version": "0.2.2-rc.3-ohos.1",
       "upstream_version": "0.2.2-rc.3",
@@ -419,5 +468,5 @@
       }
     }
   ],
-  "notes": "需要 Node.js 24 和 /usr/bin/zsh，配置模型 API 密钥后可用 dsh --profile headless 执行任务，或用 dsh web 启动浏览器界面。DSH_HOME 应指向应用私有可写目录；默认关闭审批且没有可用沙箱，持久终端另需带 termios 的 Python 3。默认全局安装，若指定 npm prefix，需把对应 bin 加入 PATH。App 用 oo export deepseek-harness app 导出后自行构建签名；本地连接先准备运行中的 DSH 服务，远程连接需可信 HTTPS/WSS broker、peer 密码和 DSH token，账号自动刷新需要 broker 0.5.0。"
+  "notes": "请先安装 oheco Node.js 24.24.0，使用 /usr/bin/zsh。默认全局安装，确保 npm 全局 bin 在 PATH 中。运行 dsh web --host 127.0.0.1 --port 3080 --no-open，或配置模型凭据后用 dsh --profile headless 执行任务。dsh --version 显示上游版本 0.3.0-rc.2。默认数据目录为 $XDG_CONFIG_HOME/deepseek-harness。要沿用共享目录，请先备份并停旧服务，再设置 DSH_HOME=$HOME/.dsh；共享文件权限无法保证凭据私有。鸿蒙不提供上游命令沙箱。用 oo export deepseek-harness app 导出 App 源码后自行构建签名，App 连接已有服务，不启动 Node。使用默认应用打开暂不支持。"
 }

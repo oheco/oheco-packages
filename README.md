@@ -481,45 +481,42 @@ Pages 构建器固定到已验证的 `oheco v0.11.0` 提交，支持 v6 和全�
 
 ## DeepSeek Harness
 
-`deepseek-harness` 收录 [DeepSeek Harness 0.2.0-rc.2-ohos.1](https://github.com/oheco/deepseek-harness/releases/tag/v0.2.0-rc.2-ohos.1)，
-提供鸿蒙 PC ARM64 上的 CLI/headless、浏览器 Web 和鸿蒙 App 连接管理工程。安装使用 oo 0.10.0 或更高版本、
-Node.js 24 及 `/usr/bin/zsh`：
+`deepseek-harness` 收录 [DSH 0.3.0-rc.2-ohos.1](https://github.com/oheco/deepseek-harness/releases/tag/v0.3.0-rc.2-ohos.1)，
+提供鸿蒙 PC ARM64 上的 CLI/headless、浏览器 Web 和单独导出的鸿蒙 App 工程。这是基于上游候选版本的社区移植。
+请使用新版 oo、oheco Node.js 24.24.0 和 `/usr/bin/zsh`。旧版 Node.js 24.21 不满足要求，切换 Node 不会迁移 npm 全局包。
 
 ```sh
 oo update
+oo install nodejs@24.24.0-ohos.1
+node --version
 oo install deepseek-harness -- --global --prefix "$HOME/.local"
 export PATH="$HOME/.local/bin:$PATH"
-dsh --help
+dsh --version
+dsh web --host 127.0.0.1 --port 3080 --no-open
 ```
 
-将 `DSH_HOME` 设置为可写的应用私有目录，并配置 `DEEPSEEK_API_KEY`，然后使用
-`dsh --profile headless "你的任务"`，或运行 `dsh web --host 127.0.0.1 --port 0 --no-open`
-并打开输出的认证地址。通过 `oo remove deepseek-harness -- --global --prefix "$HOME/.local"`
-卸载。oo 0.10.0 起，不带 `--` 时 npm 默认使用全局作用域；使用 `--` 后由后端参数指定作用域，
-上例显式使用 `--global` 和 `--prefix`。隔离验证请将 prefix 指向独立目录。npm 管理安装目录和命令入口；
-node-pty、Koffi、sharp 及 ripgrep 的适配包作为固定版本依赖自动安装，不需要额外配置 npm 源
-或运行编译脚本。
+`dsh --version` 显示上游版本 `0.3.0-rc.2`。在浏览器打开启动时输出的认证地址，或配置模型凭据后使用
+`dsh --profile headless "你的任务"`。默认每次启动都会生成新登录令牌，请勿分享认证地址。上例的卸载命令为
+`oo remove deepseek-harness -- --global --prefix "$HOME/.local"`。不指定 `--` 时 oo 默认全局安装。
+node-pty、Koffi、sharp 和 ripgrep 的鸿蒙依赖由 oo 和 npm 自动解析，不需要另设 npm 源或手动编译。
 
-完整运行包保留已验证的 Host、Client、Web 和原生系统扩展构建，之后单独更新 CLI 与客户端资源；
-最终提交未全量重建。Rust 工具链和部分打包器使用官方鸿蒙预编译包；图片与 CSS 引擎等复用固定的上游 WASM。
+升级前请先备份配置、会话和附件，停止旧服务。默认数据目录为 `$XDG_CONFIG_HOME/deepseek-harness`。
+已有共享目录的用户可在启动前设置 `export DSH_HOME="$HOME/.dsh"`，服务启动环境也应保持一致。启动器不移动数据。
+共享 HMDFS 的权限位无法保证凭据私有。鸿蒙不提供上游命令沙箱；要求沙箱的执行会失败，不会自动放宽权限。
 
-`app` 工程指向独立更新的 App `0.2.0-rc.2-ohos.2`，支持保存本地与远程连接，并原样接入 broker 0.5 SDK，
-包含账号刷新持久化、最近页面保留与本地端口优先复用。CLI/Web 运行包版本仍为 `0.2.0-rc.2-ohos.1`。
-导出后由用户自行构建和签名：
+独立发布的 [App 0.3.0-rc.2-ohos.1](https://github.com/oheco/deepseek-harness/releases/tag/app-v0.3.0-rc.2-ohos.1)
+用于连接已有的本地或远程服务。工程可导入 DevEco Studio 自行签名构建，不含个人签名或 HAP：
 
 ```sh
 oo export deepseek-harness app --output ./DeepseekHarnessApp
 ```
 
-App versionCode `1000006` 已在电脑和手机完成安装，物理验收仅覆盖安装；未启动应用、执行 UI 操作或
-验证网络续传。个人签名 HAP 和设备签名资料不作为公开附件，详情见
-[App 验证记录](https://github.com/oheco/deepseek-harness/releases/download/app-v0.2.0-rc.2-ohos.2/deepseek-harness-app-0.2.0-rc.2-ohos.2-validation.json)。
-
-鸿蒙默认使用 zsh、完整文件系统和进程权限，关闭审批；此平台未提供沙箱。
-持久终端需要带 `termios` 的 Python 3。发行版基于上游候选版本，不包含 Electron 和
-Python SDK；本地确定性模型和 Web 验收已通过，真实远程模型调用未验收。功能和原生验收范围见
-[适配说明](https://github.com/oheco/deepseek-harness/blob/ohos/0.2.0-rc.2/ohos/README.zh.md)与
-[发行验证记录](https://github.com/oheco/deepseek-harness/releases/download/v0.2.0-rc.2-ohos.1/deepseek-harness-0.2.0-rc.2-ohos.1-validation.json)。
+App 版本代码为 `1000013`，最低和目标 API 为 23，覆盖安装需要兼容的签名身份。右键菜单由 DSH 页面提供。
+只有可信本地 App 连接可以在文件管理器显示目录；使用默认应用打开暂不支持。Web 侧栏可预览 PDF、Word、
+PowerPoint 和 Excel 文件。此包不包含 Electron Desktop、原生交互式 Office 编辑、Computer Use 或 Python SDK。
+参见[适配说明](https://github.com/oheco/deepseek-harness/blob/v0.3.0-rc.2-ohos.1/ohos/README.zh.md)、
+[App 验证记录](https://github.com/oheco/deepseek-harness/blob/app-v0.3.0-rc.2-ohos.1/ohos/app/VALIDATION.md)和
+[运行包验证记录](https://github.com/oheco/deepseek-harness/releases/download/v0.3.0-rc.2-ohos.1/VALIDATION.json)。
 
 ## DevEco 项目规范 v4
 
