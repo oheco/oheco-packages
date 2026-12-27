@@ -1,0 +1,56 @@
+{
+  "schema_version": 5,
+  "name": "eglantine",
+  "description": "Eglantine 是面向鸿蒙 ARM64 电脑的实验性自制程序运行器。命令行工具可离屏运行程序并保存首帧，单独导出的图形应用支持管理本地程序、设置键盘映射和帧率上限。",
+  "upstream": "https://github.com/Eglantine-Community/Eglantine",
+  "repository": "https://github.com/oheco/Eglantine",
+  "maintainers": [
+    {
+      "github": "kdada",
+      "name": "Guo Wei"
+    }
+  ],
+  "license": "GPL-3.0-or-later",
+  "notes": "oo install eglantine 安装命令行工具和 Python 依赖。请将 TMPDIR 设为应用私有、可写临时目录的绝对路径。用 eglantine --self-test --capture first.png 测试 Vulkan 离屏渲染并保存首帧，目标文件须不存在。用 --nro 文件或 --exefs 目录运行可信的明文 ARM64 自制程序。命令行默认限时 30 秒，退出后不保留配置和存档，临时目录不提供安全沙箱。用 oo export eglantine app -o ./EglantineApp 将图形应用工程导出到新目录。应用版本名 1.1.0、版本码 9，面向鸿蒙 2in1 设备，使用 SDK 26 构建。可在 DevEco 中自行签名，或用 oo 0.13.0 及以上版本在导出命令末尾加 --install 构建、签名并安装。两种方式都需要有效的开发签名，Profile 须覆盖目标设备和 org.oheco.eglantine，并明确批准 ohos.permission.kernel.ALLOW_WRITABLE_CODE_MEMORY。",
+  "latest": {
+    "ohos-arm64": "1.1.0-ohos.1"
+  },
+  "versions": [
+    {
+      "version": "1.1.0-ohos.1",
+      "upstream_version": "1.1.0",
+      "dependencies": [
+        {
+          "name": "python3",
+          "constraint": ">=3.12, <4",
+          "version_basis": "upstream",
+          "platforms": [
+            "ohos-arm64"
+          ]
+        }
+      ],
+      "artifacts": {
+        "ohos-arm64": {
+          "url": "https://github.com/oheco/Eglantine/releases/download/v1.1.0-ohos.1/eglantine-1.1.0-ohos.1-ohos-arm64.tar.gz",
+          "sha256": "8198c4ef1bf8dc704f7e99485ee4ba51fefbb5af129e3847a0b8af0cb2d27bad",
+          "size": 17834085,
+          "format": "tar.gz",
+          "strip_components": 1,
+          "binaries": {
+            "eglantine": "bin/eglantine"
+          }
+        }
+      },
+      "projects": {
+        "app": {
+          "description": "Eglantine 鸿蒙图形应用工程，包含可编辑的 ArkUI 界面和预编译的 ARM64 核心，可自行开发签名后在设备上运行自制程序。",
+          "url": "https://github.com/oheco/Eglantine/releases/download/v1.1.0-ohos.1/eglantine-app-1.1.0-ohos.1.zip",
+          "sha256": "e8ebeafe2d94991a4215461577981e7c9a3e2abe73d391627967dd139e1effd3",
+          "size": 18901976,
+          "format": "zip",
+          "strip_components": 1
+        }
+      }
+    }
+  ]
+}
